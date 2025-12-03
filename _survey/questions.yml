@@ -1,0 +1,76 @@
+# ! JUST READ - don't change the content of this file
+# Question structure extracted from survey.html
+name:
+  type: text
+  label: What is your name?
+frequency:
+  type: mc
+  label: []
+  options:
+    Weekly or more: weekly
+    Monthly: monthly
+    A few times a year: rarely
+    Never: never
+category:
+  type: mc
+  label: []
+  options:
+    Electronics: electronics
+    Books: books
+    Clothing: clothing
+    Home & Kitchen: home
+    Other: other
+prime:
+  type: mc
+  label: []
+  options:
+    'Yes': 'yes'
+    'No': 'no'
+satisfaction:
+  type: mc
+  label: []
+  options:
+    Very Satisfied: very_satisfied
+    Satisfied: satisfied
+    Neutral: neutral
+    Dissatisfied: dissatisfied
+    Very Dissatisfied: very_dissatisfied
+delivery:
+  type: mc
+  label: []
+  options:
+    Excellent: excellent
+    Good: good
+    Average: average
+    Poor: poor
+price:
+  type: mc
+  label: []
+  options:
+    Very Competitive: very_competitive
+    Reasonable: reasonable
+    Expensive: expensive
+website:
+  type: mc
+  label: []
+  options:
+    Yes, very easy: very_easy
+    Somewhat easy: somewhat_easy
+    No, it is confusing: confusing
+cs_usage:
+  type: mc
+  label: []
+  options:
+    'Yes': 'yes'
+    'No': 'no'
+cs_satisfaction:
+  type: mc
+  label: []
+  options:
+    'Yes': 'yes'
+    'No': 'no'
+    Not Applicable: na
+improvement:
+  type: text
+  label: []
+

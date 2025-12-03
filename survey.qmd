@@ -1,0 +1,214 @@
+---
+# The YAML header specifies several settings for the survey but is not required.
+# A full list of settings can be found under _survey/settings.yml directory.
+
+# Use this section to customize theme, progress bar, and footers
+theme-settings:
+  theme: default
+  barposition: top
+  footer-left: "Made with [surveydown](https://surveydown.org)"
+  footer-right: '[<i class="bi bi-github"></i> Source Code](https://github.com/surveydown-dev/template_default)'
+
+# Use this section to customize survey behavior and appearance
+survey-settings:
+  show-previous: true
+  use-cookies: false
+  auto-scroll: false
+  rate-survey: false
+  system-language: en
+  highlight-unanswered: true
+  highlight-color: blue
+  capture-metadata: true
+  all-questions-required: false
+
+# Use this section to customize system messages
+system-messages:
+  warning: Warning Message
+  previous: Previous Page
+  next: Next Page
+  exit: Finish Survey
+---
+
+```{r}
+library(surveydown)
+```
+
+--- welcome
+
+# Amazon Shopping Experience Survey
+
+Welcome! We are conducting a survey to understand your shopping experience on Amazon. This survey consists of 10 questions and will take approximately 2 minutes.
+
+Please click "Next" to begin.
+
+```{r}
+sd_nav(show_prev = FALSE, show_next = TRUE, label_next = "Start Survey")
+```
+
+
+--- start
+
+```{r}
+sd_question(
+  type  = "text",
+  id    = "name",
+  label = "What is your name?"
+)
+```
+
+
+--- page1
+
+## Shopping Habits
+
+Welcome, `r sd_output("name", type = "value")`!
+
+
+```{r}
+sd_question(
+    type = "mc",
+    id = "frequency",
+    label = "1. How often do you shop on Amazon?",
+    option = c(
+        "Weekly or more" = "weekly",
+        "Monthly" = "monthly",
+        "A few times a year" = "rarely",
+        "Never" = "never"
+    )
+)
+
+sd_question(
+    type = "mc",
+    id = "category",
+    label = "2. Which product category do you purchase the most?",
+    option = c(
+        "Electronics" = "electronics",
+        "Books" = "books",
+        "Clothing" = "clothing",
+        "Home & Kitchen" = "home",
+        "Other" = "other"
+    )
+)
+
+sd_question(
+    type = "mc",
+    id = "prime",
+    label = "3. Are you an Amazon Prime member?",
+    option = c(
+        "Yes" = "yes",
+        "No"  = "no"
+    )
+)
+```
+
+```{r}
+sd_nav()
+```
+
+--- page2
+
+## Satisfaction & Experience
+
+```{r}
+sd_question(
+    type = "mc",
+    id = "satisfaction",
+    label = "4. Overall, how satisfied are you with Amazon?",
+    option = c(
+        "Very Satisfied"    = "very_satisfied",
+        "Satisfied"         = "satisfied",
+        "Neutral"           = "neutral",
+        "Dissatisfied"      = "dissatisfied",
+        "Very Dissatisfied" = "very_dissatisfied"
+    )
+)
+
+sd_question(
+    type = "mc",
+    id = "delivery",
+    label = "5. How would you rate the delivery speed?",
+    option = c(
+        "Excellent" = "excellent",
+        "Good"      = "good",
+        "Average"   = "average",
+        "Poor"      = "poor"
+    )
+)
+
+sd_question(
+    type = "mc",
+    id = "price",
+    label = "6. How do you perceive the pricing of products on Amazon?",
+    option = c(
+        "Very Competitive" = "very_competitive",
+        "Reasonable"       = "reasonable",
+        "Expensive"        = "expensive"
+    )
+)
+
+sd_question(
+    type = "mc",
+    id = "website",
+    label = "7. Is the Amazon website/app easy to navigate?",
+    option = c(
+        "Yes, very easy" = "very_easy",
+        "Somewhat easy" = "somewhat_easy",
+        "No, it is confusing" = "confusing"
+    )
+)
+```
+
+```{r}
+sd_nav()
+```
+
+--- page3
+
+## Support & Feedback
+
+```{r}
+sd_question(
+    type = "mc",
+    id = "cs_usage",
+    label = "8. Have you ever contacted Amazon Customer Service?",
+    option = c(
+        "Yes" = "yes",
+        "No"  = "no"
+    )
+)
+
+sd_question(
+    type = "mc",
+    id = "cs_satisfaction",
+    label = "9. If you used Customer Service, were you satisfied with the resolution?",
+    option = c(
+        "Yes" = "yes",
+        "No" = "no",
+        "Not Applicable" = "na"
+    )
+)
+
+sd_question(
+    type  = "text",
+    id    = "improvement",
+    label = "10. What is one thing Amazon could improve?"
+)
+```
+
+
+
+```{r}
+sd_nav(label_next = "Submit Survey")
+```
+
+
+
+--- end
+
+## Thank You!
+
+Thank you for participating in our survey. Your feedback is valuable to us.
+
+```{r}
+sd_close()
+```
